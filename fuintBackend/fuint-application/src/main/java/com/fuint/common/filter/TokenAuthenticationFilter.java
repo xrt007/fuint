@@ -56,69 +56,51 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
         if (StrUtil.isEmpty(token)) {
             token = request.getParameter("token");
         }
-        Long storeId = request.getHeader("storeId") == null ? 0 : Long.parseLong(request.getHeader("storeId"));
+        String storeIdHeader = request.getHeader("storeId");
+        Long storeId = StrUtil.isNumeric(storeIdHeader) ? Long.parseLong(storeIdHeader) : 0L;
         String merchantNo = request.getHeader("merchantNo");
 
         String requestURI = request.getRequestURI();
-        if (StrUtil.isNotEmpty(token)) {
-            try {
-                boolean merchantIgnoreFlag = false;
-                boolean storeIgnoreFlag = false;
-                Long merchantId = 0L;
-                // 1.1 基于 token 构建登录用户
-                if (requestURI.startsWith("/clientApi") || requestURI.startsWith("/merchantApi")) {
-                    UserInfo userInfo = TokenUtil.getClientUserInfoByToken(token);
-                    if (ObjectUtil.isNotNull(userInfo)) {
-                        TokenUtil.setLoginUser(userInfo, request);
-                    }
-                    // TODO mockUser
-                    // 1.2 模拟 Login 功能，方便日常开发调试
-//                    if (accountInfo == null) {
-//                        accountInfo = mockLoginUser(request, token, userType);
-//                    }
-                    merchantId = merchantApi.getMerchantId(merchantNo);
-                    MerchantContextHolder.setMerchantId(merchantId);
-                    merchantIgnoreFlag = merchantApi.isSystemMerchant(merchantId);
-                    MerchantContextHolder.setIgnore(merchantIgnoreFlag);
-                    // store
-                    StoreContextHolder.setStoreId(storeId);
-                    storeIgnoreFlag = storeApi.isSystemStore(storeId);
-                    StoreContextHolder.setIgnore(storeIgnoreFlag);
-
-                } else {
-                    AccountInfo accountInfo = TokenUtil.getAccountInfoByToken(token);
-                    // TODO mockUser
-                    // 1.2 模拟 Login 功能，方便日常开发调试
-//                    if (accountInfo == null) {
-//                        accountInfo = mockLoginUser(request, token, userType);
-//                    }
-                    // 2. 设置当前用户
-                    if (accountInfo != null) {
-                        TokenUtil.setLoginUser(accountInfo, request);
-                        merchantId = (long) accountInfo.getMerchantId();
-                        storeId = (long) accountInfo.getStoreId();
-                    } else {
+        try {
+            if (StrUtil.isNotEmpty(token)) {
+                try {
+                    boolean merchantIgnoreFlag = false;
+                    boolean storeIgnoreFlag = false;
+                    Long merchantId = 0L;
+                    // 1.1 基于 token 构建登录用户
+                    if (requestURI.startsWith("/clientApi") || requestURI.startsWith("/merchantApi")) {
+                        UserInfo userInfo = TokenUtil.getClientUserInfoByToken(token);
+                        if (ObjectUtil.isNotNull(userInfo)) {
+                            TokenUtil.setLoginUser(userInfo, request);
+                        }
                         merchantId = merchantApi.getMerchantId(merchantNo);
+                        MerchantContextHolder.setMerchantId(merchantId);
+                        merchantIgnoreFlag = merchantApi.isSystemMerchant(merchantId);
+                        MerchantContextHolder.setIgnore(merchantIgnoreFlag);
+                        // store
+                        StoreContextHolder.setStoreId(storeId);
+                        storeIgnoreFlag = storeApi.isSystemStore(storeId);
+                        StoreContextHolder.setIgnore(storeIgnoreFlag);
+                    } else {
+                        AccountInfo accountInfo = TokenUtil.getAccountInfoByToken(token);
+                        // 2. 设置当前用户
+                        if (accountInfo != null) {
+                            TokenUtil.setLoginUser(accountInfo, request);
+                            merchantId = (long) accountInfo.getMerchantId();
+                            storeId = (long) accountInfo.getStoreId();
+                        } else {
+                            merchantId = merchantApi.getMerchantId(merchantNo);
+                        }
+                        MerchantContextHolder.setMerchantId(merchantId);
+                        merchantIgnoreFlag = merchantApi.isSystemMerchant(merchantId);
+                        MerchantContextHolder.setIgnore(merchantIgnoreFlag);
+                        // store
+                        StoreContextHolder.setStoreId(storeId);
+                        storeIgnoreFlag = storeApi.isSystemStore(storeId);
+                        StoreContextHolder.setIgnore(storeIgnoreFlag);
                     }
-                    MerchantContextHolder.setMerchantId(merchantId);
-                    merchantIgnoreFlag = merchantApi.isSystemMerchant(merchantId);
-                    MerchantContextHolder.setIgnore(merchantIgnoreFlag);
-                    // store
-                    StoreContextHolder.setStoreId(storeId);
-                    storeIgnoreFlag = storeApi.isSystemStore(storeId);
-                    StoreContextHolder.setIgnore(storeIgnoreFlag);
-                }
 
-                if (!merchantIgnoreFlag) {
-                    // 2. 如果请求未带租户的编号，不允许访问。
-//            if (merchantId == null) {
-//                log.error("[doFilterInternal][URL({}/{}) 未传递租户编号]", request.getRequestURI(), request.getMethod());
-//                ServletUtils.writeJSON(response, CommonResult.error(GlobalErrorCodeConstants.BAD_REQUEST.getCode(),
-//                        "请求的租户标识未传递，请进行排查"));
-//                return;
-//            }
-                    // 3. 校验租户是合法，例如说被禁用、到期
-                    if (!isIgnoreUrlMerchant(request)) {
+                    if (!merchantIgnoreFlag && !isIgnoreUrlMerchant(request)) {
                         try {
                             merchantApi.validateMerchant(merchantId);
                         } catch (Throwable ex) {
@@ -127,18 +109,8 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
                             return;
                         }
                     }
-                }
 
-                if (!storeIgnoreFlag) {
-                    // 2. 如果请求未带租户的编号，不允许访问。
-//            if (merchantId == null) {
-//                log.error("[doFilterInternal][URL({}/{}) 未传递租户编号]", request.getRequestURI(), request.getMethod());
-//                ServletUtils.writeJSON(response, CommonResult.error(GlobalErrorCodeConstants.BAD_REQUEST.getCode(),
-//                        "请求的租户标识未传递，请进行排查"));
-//                return;
-//            }
-                    // 3. 校验租户是合法，例如说被禁用、到期
-                    if (!isIgnoreUrlStore(request)) {
+                    if (!storeIgnoreFlag && !isIgnoreUrlStore(request)) {
                         try {
                             storeApi.validateStore(storeId);
                         } catch (Throwable ex) {
@@ -147,16 +119,26 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
                             return;
                         }
                     }
+                } catch (Exception ex) {
+                    ResponseObject result = globalExceptionHandler.handleException(ex, request);
+                    ServletUtils.writeJSON(response, result);
+                    return;
                 }
-            } catch (Exception ex) {
-                ResponseObject result = globalExceptionHandler.handleException(ex, request);
-                ServletUtils.writeJSON(response, result);
-                return;
+            } else if ((requestURI.startsWith("/clientApi") || requestURI.startsWith("/merchantApi")) && StrUtil.isNotEmpty(merchantNo)) {
+                // 游客态访问客户端公开接口时，按请求头注入商户与门店多租户上下文
+                Long merchantId = merchantApi.getMerchantId(merchantNo);
+                MerchantContextHolder.setMerchantId(merchantId);
+                MerchantContextHolder.setIgnore(merchantApi.isSystemMerchant(merchantId));
+                StoreContextHolder.setStoreId(storeId);
+                StoreContextHolder.setIgnore(storeApi.isSystemStore(storeId));
             }
-        }
 
-        // 继续过滤链
-        chain.doFilter(request, response);
+            // 继续过滤链
+            chain.doFilter(request, response);
+        } finally {
+            MerchantContextHolder.clear();
+            StoreContextHolder.clear();
+        }
     }
 
     private boolean isIgnoreUrlMerchant(HttpServletRequest request) {

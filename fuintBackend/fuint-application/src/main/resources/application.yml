@@ -53,6 +53,10 @@ platform:
     ignore-tables:
       - mt_merchant
       - mt_store
+      - mt_banner
+      - mt_goods
+      - mt_goods_cate
+      - mt_coupon
       - mt_user_grade
       - mt_message
       - mt_commission_relation

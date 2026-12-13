@@ -1,0 +1,62 @@
+export enum OrderStatus {
+  CREATED = 'A',
+  PAID = 'B',
+  CANCEL = 'C',
+  DELIVERY = 'D',
+  DELIVERED = 'E',
+  RECEIVED = 'F',
+  DELETED = 'G',
+  REFUND = 'H'
+}
+
+export const ORDER_STATUS_LABEL: Record<string, string> = {
+  A: '待支付',
+  B: '已支付',
+  C: '已取消',
+  D: '待发货',
+  E: '待收货',
+  F: '已完成',
+  G: '已删除',
+  H: '已退款'
+}
+
+export enum OrderMode {
+  EXPRESS = 'express',
+  ONESELF = 'oneself'
+}
+
+export enum PayType {
+  JSAPI = 'JSAPI',
+  BALANCE = 'BALANCE',
+  CASH = 'CASH',
+  MICROPAY = 'MICROPAY',
+  ALISCAN = 'ALISCAN'
+}
+
+export enum CouponType {
+  COUPON = 'C',
+  PRESTORE = 'P',
+  TIMER = 'T'
+}
+
+export const COUPON_TYPE_LABEL: Record<string, string> = {
+  C: '优惠券',
+  P: '储值卡',
+  T: '计次卡'
+}
+
+export enum UserCouponStatus {
+  UNUSED = 'A',
+  USED = 'B',
+  EXPIRED = 'C',
+  DISABLED = 'D',
+  UNSEND = 'E'
+}
+
+export const USER_COUPON_STATUS_LABEL: Record<string, string> = {
+  A: '未使用',
+  B: '已使用',
+  C: '已过期',
+  D: '不可用',
+  E: '待领取'
+}
