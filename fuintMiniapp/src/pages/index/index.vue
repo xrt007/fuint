@@ -196,6 +196,10 @@ onLoad((options) => {
   if (options?.storeId) {
     uni.setStorageSync('storeId', Number(options.storeId))
   }
+  if (options?.q) {
+    uni.navigateTo({ url: `/subPackages/merchant/giftcard-pay?q=${encodeURIComponent(options.q)}` })
+    return
+  }
   loadData()
 })
 

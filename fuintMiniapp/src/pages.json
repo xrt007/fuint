@@ -107,6 +107,61 @@
         { "path": "member-code", "style": { "navigationBarTitleText": "我的会员码" } },
         { "path": "profile", "style": { "navigationBarTitleText": "个人信息" } }
       ]
+    },
+    {
+      "root": "subPackages/book",
+      "pages": [
+        { "path": "index", "style": { "navigationBarTitleText": "门店预约", "enablePullDownRefresh": true } },
+        { "path": "detail", "style": { "navigationBarTitleText": "预约详情" } },
+        { "path": "submit", "style": { "navigationBarTitleText": "提交预约" } },
+        { "path": "my", "style": { "navigationBarTitleText": "我的预约", "enablePullDownRefresh": true } }
+      ]
+    },
+    {
+      "root": "subPackages/refund",
+      "pages": [
+        { "path": "list", "style": { "navigationBarTitleText": "退换/售后", "enablePullDownRefresh": true } },
+        { "path": "apply", "style": { "navigationBarTitleText": "申请售后" } },
+        { "path": "detail", "style": { "navigationBarTitleText": "售后详情" } }
+      ]
+    },
+    {
+      "root": "subPackages/marketing",
+      "pages": [
+        { "path": "share", "style": { "navigationBarTitleText": "邀请有礼" } },
+        { "path": "give", "style": { "navigationBarTitleText": "转赠记录" } },
+        { "path": "coupon-redeem", "style": { "navigationBarTitleText": "卡券兑换" } },
+        { "path": "article-list", "style": { "navigationBarTitleText": "资讯与帮助", "enablePullDownRefresh": true } },
+        { "path": "article-detail", "style": { "navigationBarTitleText": "文章详情" } }
+      ]
+    },
+    {
+      "root": "subPackages/merchant",
+      "pages": [
+        {
+          "path": "index",
+          "style": {
+            "navigationBarTitleText": "商家管理",
+            "navigationBarBackgroundColor": "#0F172A",
+            "navigationBarTextStyle": "white",
+            "enablePullDownRefresh": true
+          }
+        },
+        { "path": "confirm", "style": { "navigationBarTitleText": "卡券核销" } },
+        { "path": "cashier", "style": { "navigationBarTitleText": "扫码收款" } },
+        { "path": "member-list", "style": { "navigationBarTitleText": "商户会员" } },
+        { "path": "order-list", "style": { "navigationBarTitleText": "商户订单" } },
+        {
+          "path": "giftcard-center",
+          "style": {
+            "navigationBarTitleText": "礼品卡工作台",
+            "navigationBarBackgroundColor": "#0F172A",
+            "navigationBarTextStyle": "white"
+          }
+        },
+        { "path": "giftcard-orders", "style": { "navigationBarTitleText": "礼品卡流水" } },
+        { "path": "giftcard-pay", "style": { "navigationBarTitleText": "礼品卡收银台" } }
+      ]
     }
   ],
   "globalStyle": {

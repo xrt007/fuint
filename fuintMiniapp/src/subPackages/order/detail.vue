@@ -82,6 +82,11 @@
           </view>
         </view>
       </view>
+
+      <!-- 售后申请入口 -->
+      <view v-if="['B', 'D', 'E', 'F'].includes(order.status)" class="section">
+        <button class="refund-btn" @click="goApplyRefund">申请退换 / 售后</button>
+      </view>
     </template>
   </view>
 </template>
@@ -111,6 +116,11 @@ onLoad(async (options) => {
     loading.value = false
   }
 })
+
+function goApplyRefund() {
+  if (!order.value) return
+  uni.navigateTo({ url: `/subPackages/refund/apply?orderId=${order.value.id}` })
+}
 </script>
 
 <style lang="scss" scoped>
@@ -231,5 +241,16 @@ onLoad(async (options) => {
   .red {
     color: #ff4d4f;
   }
+}
+
+.refund-btn {
+  height: 82rpx;
+  line-height: 82rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #475569;
+  font-size: 27rpx;
+  font-weight: 600;
+  border: 2rpx solid #e2e8f0;
 }
 </style>

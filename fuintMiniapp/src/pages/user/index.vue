@@ -154,6 +154,20 @@
       </view>
     </view>
 
+    <!-- 商户专属工作台入口（仅商户/员工账号显示） -->
+    <view v-if="authStore.isMerchant" class="section">
+      <view class="merchant-entry card" @click="goUrl('/subPackages/merchant/index')">
+        <view class="m-left">
+          <view class="m-badge">商家</view>
+          <view>
+            <text class="m-title">进入商家管理工作台</text>
+            <text class="m-sub">扫码核销 · 扫码收款 · 兴创礼品卡到店付</text>
+          </view>
+        </view>
+        <wd-icon name="arrow-right" size="16px" color="#FBBF24" />
+      </view>
+    </view>
+
     <!-- 退出登录 -->
     <view v-if="authStore.isLogin" class="section">
       <button class="logout-btn" @click="handleLogout">退出当前账号</button>
@@ -187,11 +201,15 @@ const orderEntries = computed(() => [
 
 const services = [
   { name: '领券中心', icon: 'discount', url: '/subPackages/member/coupon-center', auth: false },
-  { name: '购物车', icon: 'cart', url: '/subPackages/shop/cart', auth: false },
+  { name: '门店预约', icon: 'calendar', url: '/subPackages/book/index', auth: false },
+  { name: '退换售后', icon: 'transfer', url: '/subPackages/refund/list', auth: true },
+  { name: '邀请有礼', icon: 'share', url: '/subPackages/marketing/share', auth: true },
+  { name: '卡券兑换', icon: 'coupon', url: '/subPackages/marketing/coupon-redeem', auth: true },
+  { name: '转赠记录', icon: 'gift', url: '/subPackages/marketing/give', auth: true },
+  { name: '资讯帮助', icon: 'help-circle', url: '/subPackages/marketing/article-list', auth: false },
   { name: '收货地址', icon: 'location', url: '/subPackages/order/address-list', auth: true },
   { name: '到店买单', icon: 'scan', url: '/subPackages/shop/quick-pay', auth: true },
-  { name: '我的余额', icon: 'wallet', url: '/subPackages/member/wallet', auth: true },
-  { name: '积分明细', icon: 'star', url: '/subPackages/member/points', auth: true },
+  { name: '购物车', icon: 'cart', url: '/subPackages/shop/cart', auth: false },
   { name: '切换门店', icon: 'shop', url: '/subPackages/shop/location', auth: false },
   { name: '个人信息', icon: 'setting', url: '/subPackages/member/profile', auth: true }
 ]
@@ -573,6 +591,47 @@ function handleLogout() {
 .srv-name {
   font-size: 23rpx;
   color: #334155;
+}
+
+.merchant-entry {
+  padding: 26rpx 28rpx;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.m-left {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.m-badge {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 20rpx;
+  background: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+  font-size: 24rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.m-sub {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .logout-btn {

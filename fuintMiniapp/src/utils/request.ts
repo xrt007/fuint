@@ -174,10 +174,11 @@ export async function request<T = any>(
           return
         }
 
-        // 200 为 fuint 标准成功码
-        if (body.code !== 200) {
-          if (showError && body.message) {
-            uni.showToast({ title: body.message, icon: 'none', duration: 2200 })
+        // 200 为 fuint 标准成功码，0 为兴创 tz/CommonResult 标准成功码
+        if (body.code !== 200 && body.code !== 0) {
+          const errMsg = body.message || (body as any).msg || '请求失败'
+          if (showError && errMsg) {
+            uni.showToast({ title: errMsg, icon: 'none', duration: 2200 })
           }
           reject(body)
           return
