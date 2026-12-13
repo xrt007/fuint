@@ -1,0 +1,15 @@
+/node_modules/**
+/dist*
+/public/*
+/docs/*
+/vite.config.ts
+/src/types/env.d.ts
+/src/types/auto-components.d.ts
+/src/types/auto-imports.d.ts
+/docs/**/*
+/src/assets/*
+#/src/views/*
+#!/src/views/mt/*
+#!/src/views/tz/*
+#!/src/crud/*
+CHANGELOG

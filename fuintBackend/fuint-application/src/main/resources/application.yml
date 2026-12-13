@@ -1,0 +1,86 @@
+spring:
+    profiles:
+        active: @profileActive@
+
+
+gift-card:
+  url: https://mal.api.card.nmxcvip.com/qr?scene=
+
+
+platform:
+  merchant:
+    enable: true
+    ignore-urls:
+      - /doc.html #
+      - /swagger-resources #
+      - /v2/api-docs #
+      - /clientApi/sign/mpWxLogin
+    ignore-tables:
+      - mt_merchant
+      - mt_coupon_goods
+      - mt_freight_region
+      - mt_give_item
+      - mt_goods_sku
+      - mt_goods_spec
+      - mt_open_gift_item
+      - mt_order_address
+      - mt_order_goods
+      - mt_region
+      - mt_settlement_order
+      - mt_stock_item
+      - mt_verify_code
+      - system_dict_data
+      - system_dict_type
+      - t_account_duty
+      - t_duty
+      - t_duty_source
+      - t_gen_code
+      - t_platform
+      - t_source
+      - tz_gift_card_group
+      - tz_gift_card_recharge
+      - tz_shop_prop_bind
+      - tz_shop_prop_data
+      - tz_shop_prop_type
+      - mt_user
+  store:
+    enable: true
+    ignore-urls:
+      - /doc.html #
+      - /swagger-resources #
+      - /v2/api-docs #
+      - /clientApi/sign/mpWxLogin
+    ignore-tables:
+      - mt_merchant
+      - mt_store
+      - mt_user_grade
+      - mt_message
+      - mt_commission_relation
+      - mt_coupon_goods
+      - mt_freight_region
+      - mt_give_item
+      - mt_goods_sku
+      - mt_goods_spec
+      - mt_open_gift_item
+      - mt_order_address
+      - mt_order_goods
+      - mt_region
+      - mt_settlement_order
+      - mt_stock_item
+      - mt_verify_code
+      - system_dict_data
+      - system_dict_type
+      - t_account_duty
+      - t_duty
+      - t_duty_source
+      - t_gen_code
+      - t_platform
+      - t_source
+      - tz_gift_card_create_supply
+      - tz_gift_card_group
+      - tz_gift_card_recharge
+      - tz_gift_card_recycling
+      - tz_gift_card_work_flow
+      - tz_shop_prop_data
+      - tz_shop_prop_type
+      - mt_user

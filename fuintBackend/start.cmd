@@ -1,0 +1,1 @@
+java -Dloader.path=./lib,./liby -jar -Xmx2g -Xms2g fuint-application-1.0.0.jar

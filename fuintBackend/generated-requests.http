@@ -1,0 +1,7 @@
+###
+POST https://card.nmxcvip.com/prod-api/logging/setLevel?category=com.fuint&level=DEBUG
+Content-Type: application/x-www-form-urlencoded
+
+###
+POST https://card.nmxcvip.com/prod-api/logging/setLevel?category=com.fuint&level=INFO
+Content-Type: application/x-www-form-urlencoded

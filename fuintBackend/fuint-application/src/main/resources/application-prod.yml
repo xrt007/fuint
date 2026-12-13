@@ -1,0 +1,128 @@
+env:
+    profile: prod
+    properties:
+        path: /mnt/wwwroot/card.nmxcvip.com/server/fuintBackend/configure/
+#logging:
+#    level:
+#        com:
+#            fuint: info
+multipart:
+    max-file-size: 20mb
+    max-request-size: 20mb
+mybatis-plus:
+    global-config:
+        db-config:
+            id-type: AUTO
+    mapper-locations: classpath*:/mapper/*.xml
+server:
+  port: 18800
+  tomcat:
+    threads:
+      max: 1000
+spring:
+    cache:
+        ehcache:
+            config: classpath:ehcache.xml
+        type: ehcache
+    datasource:
+        driverClassName: com.mysql.cj.jdbc.Driver
+        type: com.zaxxer.hikari.HikariDataSource
+        password: ${DB_PASSWORD:YOUR_PROD_DB_PASSWORD}
+        url: jdbc:mysql://192.168.1.4:3306/fuint-db-xingchuang?allowMultiQueries=true&useSSL=false&useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&nullCatalogMeansCurrent=true
+        username: fuint-db-xingchuang
+    jackson:
+        date-format: yyyy-MM-dd HH:mm:ss
+    servlet:
+        multipart:
+            max-file-size: 10MB
+            max-request-size: 10MB
+    redis:
+        database: 1
+        host: 127.0.0.1
+        password: ${REDIS_PASSWORD:YOUR_PROD_REDIS_PASSWORD}
+        port: 6379
+    session:
+        redis:
+            namespace: fuint-xingchuang
+        store-type: redis
+alipay:
+    appId: 应用编号
+    domain: https://card.nmxcvip.com/clientApi/pay/aliPayCallback
+    privateKey: 应用私钥
+    publicKey: 支付宝公钥（通过应用公钥上传到支付宝开放平台换取支付宝公钥）
+    serverUrl: https://openapi.alipay.com/gateway.do
+aliyun:
+    oss:
+        accessKeyId: ${ALIYUN_OSS_ACCESS_KEY_ID:YOUR_ALIYUN_OSS_ACCESS_KEY_ID}
+        accessKeySecret: ${ALIYUN_OSS_ACCESS_KEY_SECRET:YOUR_ALIYUN_OSS_ACCESS_KEY_SECRET}
+        bucketName: fuint-application
+        domain: https://fuint-application.oss-cn-shenzhen.aliyuncs.com
+        endpoint: https://oss-cn-shenzhen.aliyuncs.com
+        folder: uploads
+        mode: 0
+    sms:
+        accessKeyId: ${ALIYUN_SMS_ACCESS_KEY_ID:YOUR_ALIYUN_SMS_ACCESS_KEY_ID}
+        accessKeySecret: ${ALIYUN_SMS_ACCESS_KEY_SECRET:YOUR_ALIYUN_SMS_ACCESS_KEY_SECRET}
+        mode: 0
+        signName: 兴创会员系统
+commission:
+    job:
+        switch: 1
+        time: 0 0/1 * * * ?
+
+# 微信小程序上传发货信息处理
+uploadShippingInfoJob:
+  job:
+    switch: 1
+    time: 0 0/1 * * * ?
+
+couponExpire:
+    job:
+        switch: 1
+        time: 0 0/1 * * * ?
+images:
+    path: /static/uploadImages/
+    root: /www/wwwroot/card.nmxcvip.com/upload
+    upload:
+        maxSize: 5
+        url: https://card.nmxcvip.com
+message:
+    job:
+        switch: 1
+        time: 0 0/1 * * * ?
+orderCancel:
+    job:
+        switch: 1
+        time: 0 0/1 * * * ?
+
+system:
+    name: 兴创会员系统
+website:
+    url: https://card.nmxcvip.com/h5/
+weixin:
+    official:
+        appId: ${WEIXIN_OFFICIAL_APP_ID:YOUR_WEIXIN_OFFICIAL_APP_ID}
+        appSecret: ${WEIXIN_OFFICIAL_APP_SECRET:YOUR_WEIXIN_OFFICIAL_APP_SECRET}
+    subMessage:
+        balanceChange: '[{''key'':''amount'', ''name'':''变动金额''},{''key'':''time'',
+            ''name'':''变动时间''},{''key'':''tips'', ''name'':''温馨提示''}]'
+        couponArrival: '[{''key'':''name'', ''name'':''卡券名称''},{''key'':''amount'',
+            ''name'':''金额''},{''key'':''tips'', ''name'':''温馨提示''}]'
+        couponConfirm: '[{''key'':''name'', ''name'':''卡券名称''},{''key'':''time'',
+            ''name'':''核销时间''}]'
+        couponExpire: '[{''key'':''name'', ''name'':''卡券名称''}, {''key'':''expireTime'',
+            ''name'':''到期时间''},{''key'':''tips'', ''name'':''温馨提示''}]'
+        deliverGoods: '[{''key'':''receiver'', ''name'':''收货人''}, {''key'':''orderSn'',
+            ''name'':''订单号''}, {''key'':''expressCompany'', ''name'':''快递公司''}, {''key'':''expressNo'',
+            ''name'':''快递单号''}]'
+        orderCreated: '[{''key'':''time'', ''name'':''订单时间''},{''key'':''orderSn'',
+            ''name'':''订单号''},{''key'':''remark'', ''name'':''备注信息''}]'
+        pointChange: '[{''key'':''amount'', ''name'':''变动数量''},{''key'':''time'',
+            ''name'':''变动时间''},{''key'':''remark'', ''name'':''备注信息''}]'
+wxpay:
+    apiV2: ${WXPAY_API_V2:YOUR_WXPAY_API_V2_KEY}
+    appId: ${WXPAY_APP_ID:YOUR_WX_MINIAPP_APP_ID}
+    appSecret: ${WXPAY_APP_SECRET:YOUR_WX_MINIAPP_APP_SECRET}
+    certPath: ${WXPAY_CERT_PATH:/path/to/cert/apiclient_cert.p12}
+    domain: ${WXPAY_DOMAIN:https://your-domain.com/prod-api}
+    mchId: ${WXPAY_MCH_ID:YOUR_WXPAY_MCH_ID}
