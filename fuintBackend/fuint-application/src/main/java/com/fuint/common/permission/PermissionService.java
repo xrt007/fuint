@@ -3,12 +3,13 @@ package com.fuint.common.permission;
 import com.fuint.common.dto.AccountInfo;
 import com.fuint.common.service.SourceService;
 import com.fuint.common.util.AuthUserUtil;
+import com.fuint.common.util.TokenUtil;
 import com.fuint.framework.exception.BusinessCheckException;
 import com.fuint.repository.model.TSource;
 import com.fuint.utils.StringUtil;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -45,6 +46,9 @@ public class PermissionService {
         }
 
         AccountInfo accountInfo = AuthUserUtil.get();
+        if (accountInfo == null) {
+            accountInfo = TokenUtil.getLoginUser();
+        }
         if (accountInfo == null) {
             return false;
         }

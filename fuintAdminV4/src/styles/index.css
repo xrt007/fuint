@@ -1,0 +1,53 @@
+:root {
+  --el-color-primary: #0f766e;
+  --admin-bg: #f1f5f9;
+  --admin-card-bg: #ffffff;
+  --admin-sidebar-bg: #0f172a;
+  --admin-sidebar-text: #cbd5e1;
+  --admin-border: #e2e8f0;
+  --admin-text: #0f172a;
+  --admin-muted: #64748b;
+}
+
+html.dark {
+  --admin-bg: #0b1120;
+  --admin-card-bg: #161e2e;
+  --admin-sidebar-bg: #090e1a;
+  --admin-sidebar-text: #94a3b8;
+  --admin-border: #1e293b;
+  --admin-text: #f8fafc;
+  --admin-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+.page-card {
+  background: var(--admin-card-bg);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.phone-frame {
+  width: 375px;
+  min-height: 680px;
+  border-radius: 30px;
+  border: 8px solid #1e293b;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}

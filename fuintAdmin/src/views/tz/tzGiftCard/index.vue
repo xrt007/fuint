@@ -401,6 +401,9 @@ export default {
     MtMerchantSearch
   },
   mixins: [avueMixins],
+  inject: {
+    switchGiftCardTab: { default: null }
+  },
   model: {
     prop: 'modelValue',
     event: 'update:modelValue'
@@ -626,6 +629,10 @@ export default {
 
     // 跳转到详情
     toGiftCardDetail(row) {
+      if (this.switchGiftCardTab) {
+        this.switchGiftCardTab('useRecord', { refresh: true })
+        return
+      }
       this.$router.replace({
         path: '/tz/tzGiftCardUseRecord/index',
         params: { giftCardId: row.giftCardId }

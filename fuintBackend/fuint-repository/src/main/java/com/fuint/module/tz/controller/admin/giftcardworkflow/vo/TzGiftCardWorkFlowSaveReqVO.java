@@ -5,7 +5,7 @@ import com.fuint.repository.tz.model.giftcard.TzGiftCardDO;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
 
 @Data

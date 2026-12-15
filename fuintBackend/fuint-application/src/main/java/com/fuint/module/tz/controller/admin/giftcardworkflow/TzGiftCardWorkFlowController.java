@@ -37,10 +37,10 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.annotation.Resource;
-import javax.annotation.security.PermitAll;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.annotation.Resource;
+import jakarta.annotation.security.PermitAll;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -216,10 +216,11 @@ public class TzGiftCardWorkFlowController {
                 return shopIds;
             }).filter(Objects::nonNull).flatMap(Collection::stream).distinct().collect(Collectors.toList());
             List<Long> giftCardIdsAll = records.stream().map(it -> {
-                List<Long> giftCardIds = JSON.parseArray(it.getGiftCardIds(), Long.class);
+                String gids = it.getGiftCardIds();
+                List<Long> giftCardIds = StrUtil.isNotBlank(gids) ? JSON.parseArray(gids, Long.class) : new ArrayList<>();
                 it.setGiftCardIdList(giftCardIds);
                 return giftCardIds;
-            }).flatMap(it -> it.stream()).distinct().collect(Collectors.toList());
+            }).filter(Objects::nonNull).flatMap(Collection::stream).distinct().collect(Collectors.toList());
             List<MtStore> shopNames = new ArrayList<>();
             List<TzGiftCardDO> giftCardNames = new ArrayList<>();
             if (CollUtil.isNotEmpty(shopIdsAll)) {
@@ -234,7 +235,7 @@ public class TzGiftCardWorkFlowController {
                 List<Long> shopIds = it.getShopIdList();
                 List<Long> giftCardIdList = it.getGiftCardIdList();
                 String createBy = it.getCreateBy();
-                if (StrUtil.isNotBlank(createBy)) {
+                if (StrUtil.isNotBlank(createBy) && StrUtil.isNumeric(createBy)) {
                     TAccount sysUser = sysUserService.getAccountInfoById(Integer.parseInt(createBy));
                     if (null != sysUser) {
                         it.setCreateBy(sysUser.getRealName() + "_" + sysUser.getAccountName());
@@ -250,7 +251,9 @@ public class TzGiftCardWorkFlowController {
                 if (null != shopIds) {
                     it.setShopList(finalShopNames.stream().filter(storeId -> shopIds.contains((long)storeId.getId())).collect(Collectors.toList()));
                 }
-                it.setGiftCardList(finalGiftCardNames.stream().filter(giftCardId -> giftCardIdList.contains(giftCardId.getGiftCardId())).collect(Collectors.toList()));
+                if (null != giftCardIdList) {
+                    it.setGiftCardList(finalGiftCardNames.stream().filter(giftCardId -> giftCardIdList.contains(giftCardId.getGiftCardId())).collect(Collectors.toList()));
+                }
             }
         }
     }

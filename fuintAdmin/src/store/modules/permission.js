@@ -42,7 +42,14 @@ const permission = {
           rewriteRoutes.push({ path: '*', redirect: '/404', hidden: true })
           router.addRoutes(asyncRoutes)
           commit('SET_ROUTES', rewriteRoutes)
-          commit('SET_SIDEBAR_ROUTERS', constantRoutes.concat(sidebarRoutes))
+          const visibleTopRoutes = sidebarRoutes.filter((r) => !r.hidden)
+          const isGiftCardOnly =
+            visibleTopRoutes.length === 1 &&
+            (visibleTopRoutes[0].name === 'GiftCard' || visibleTopRoutes[0].path === '/giftcard')
+          const baseSidebarRoutes = isGiftCardOnly
+            ? constantRoutes.filter((r) => r.path !== '')
+            : constantRoutes
+          commit('SET_SIDEBAR_ROUTERS', baseSidebarRoutes.concat(sidebarRoutes))
           commit('SET_DEFAULT_ROUTES', sidebarRoutes)
           commit('SET_TOPBAR_ROUTES', sidebarRoutes)
           resolve(rewriteRoutes)
@@ -72,6 +79,10 @@ function filterAsyncRouter(asyncRouterMap, lastRouter = false, type = false) {
     }
     if (route.children != null && route.children && route.children.length) {
       route.children = filterAsyncRouter(route.children, route, type)
+      const visibleChildren = route.children.filter((c) => !c.hidden)
+      if (route.name === 'GiftCard' && visibleChildren.length === 1) {
+        route.alwaysShow = false
+      }
     } else {
       delete route['children']
       delete route['redirect']

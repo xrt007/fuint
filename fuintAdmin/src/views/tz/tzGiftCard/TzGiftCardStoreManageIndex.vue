@@ -404,9 +404,9 @@
       @change="giftCardUserInfoSetFlagChange"
     />
 
-    <!-- 入库弹窗-->
+    <!-- 出库弹窗-->
     <el-dialog
-      title="入库"
+      title="批量出库"
       :width="'60%'"
       :close-on-click-modal="false"
       :visible.sync="toStoreForm.visible"
@@ -418,11 +418,11 @@
         @keyup.enter.native="doSetStoreManager"
         label-width="80px"
       >
-        <el-form-item label="库管用户">
+        <el-form-item label="销售用户">
           <el-col :md="24" :xs="24">
             <t-account-search
               v-model="toStoreForm.storeManagerId"
-              :condition="{ roleTypeId: 6, accountStatus: 1, isActive: 1 }"
+              :condition="{ accountStatus: 1 }"
             />
           </el-col>
         </el-form-item>
@@ -457,7 +457,7 @@ import GiftCardGroupSet from '@/views/components/gift-card-group-set'
 import GiftCardUserInfoSet from '@/views/components/gift-card-user-info-set'
 import { applyDict } from '@/utils'
 import { listMerchant } from '@/api/mt/mtMerchant'
-import { doSetStoreManagerGiftCard } from '../../../api/tz/tzGiftCard'
+import { doSetSellManagerGiftCard } from '@/api/tz/tzGiftCard'
 export default {
   components: {
     GiftCardUserInfoSet,
@@ -469,6 +469,9 @@ export default {
     MtMerchantSearch
   },
   mixins: [avueMixins],
+  inject: {
+    switchGiftCardTab: { default: null }
+  },
   model: {
     prop: 'modelValue',
     event: 'update:modelValue'
@@ -496,7 +499,7 @@ export default {
         },
         title: '礼品卡',
         importDataForm: {
-          url: process.env.VUE_APP_SERVER_URL + api.url.importDataUrl
+          url: process.env.VUE_APP_BASE_API + api.url.importDataUrl
         },
         apiMethod: api
         // tableOption: tableOption
@@ -725,6 +728,10 @@ export default {
 
     // 跳转到详情
     toGiftCardDetail(row) {
+      if (this.switchGiftCardTab) {
+        this.switchGiftCardTab('useRecord', { refresh: true })
+        return
+      }
       this.$router.replace({
         path: '/tz/tzGiftCardUseRecord/index',
         params: { giftCardId: row.giftCardId }
@@ -806,14 +813,14 @@ export default {
     },
 
     toStoreFormShow() {
-      this.$confirm(`确定进行批量【当前查询条件所有数据】入库到库管操作?`, '提示', {
+      this.$confirm(`确定进行批量【当前查询条件所有数据】出库到销售操作?`, '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
         this.toStoreForm.visible = true
         let queryParams = Object.assign({}, this.crud.query, {
-          putonStatus: 0,
+          putonStatus: 6,
           userOptions: null,
           shopOptions: null
         })
@@ -823,16 +830,16 @@ export default {
     doSetStoreManager() {
       if (!this.toStoreForm.storeManagerId) {
         this.$message({
-          message: '请先选择库管人员',
+          message: '请先选择销售人员',
           type: 'warning',
           duration: 1500
         })
         return
       }
-      doSetStoreManagerGiftCard({
+      doSetSellManagerGiftCard({
         params: this.toStoreForm.params,
-        storeManagerId: this.toStoreForm.storeManagerId
-      }).then(({ data }) => {
+        sellManagerId: this.toStoreForm.storeManagerId
+      }).then(() => {
         this.$message({
           message: '操作成功',
           type: 'success',

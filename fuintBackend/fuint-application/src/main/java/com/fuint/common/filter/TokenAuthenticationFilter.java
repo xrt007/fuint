@@ -13,6 +13,7 @@ import com.fuint.common.filter.store.StoreContextHolder;
 import com.fuint.common.filter.store.StoreProperties;
 import com.fuint.common.service.MerchantApi;
 import com.fuint.common.service.StoreApi;
+import com.fuint.common.util.AuthUserUtil;
 import com.fuint.common.util.TokenUtil;
 import com.fuint.framework.exception.GlobalExceptionHandler;
 import com.fuint.framework.web.ResponseObject;
@@ -21,10 +22,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.util.AntPathMatcher;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import javax.servlet.FilterChain;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
@@ -86,6 +87,7 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
                         // 2. 设置当前用户
                         if (accountInfo != null) {
                             TokenUtil.setLoginUser(accountInfo, request);
+                            AuthUserUtil.set(accountInfo);
                             merchantId = (long) accountInfo.getMerchantId();
                             storeId = (long) accountInfo.getStoreId();
                         } else {
@@ -136,6 +138,7 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
             // 继续过滤链
             chain.doFilter(request, response);
         } finally {
+            AuthUserUtil.clean();
             MerchantContextHolder.clear();
             StoreContextHolder.clear();
         }

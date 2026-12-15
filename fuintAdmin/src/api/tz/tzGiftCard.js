@@ -158,6 +158,13 @@ export function doSetStoreManagerGiftCard(data) {
     url: preUrl + '/doSetStoreManager'
   })
 }
+export function doSetSellManagerGiftCard(data) {
+  return request({
+    method: 'post',
+    data,
+    url: preUrl + '/doSetSellManager'
+  })
+}
 export function doSellManagerSetOpenedGiftCard(data) {
   return request({
     method: 'post',

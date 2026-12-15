@@ -1,5 +1,7 @@
 package com.fuint.repository.tz.model.giftcard;
 
+import cn.iocoder.yudao.framework.excel.core.excel.annotation.ExcelField;
+import cn.iocoder.yudao.framework.excel.core.excel.annotation.ExcelFields;
 import com.baomidou.mybatisplus.annotation.KeySequence;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -375,5 +377,22 @@ public class TzGiftCardDO {
 
     @TableField(exist = false)
     public String cardUrl;
+
+    @ExcelFields(value = {
+            @ExcelField(title = "卡号", attrName = "cardNo", align = ExcelField.Align.CENTER, sort = 10),
+            @ExcelField(title = "卡面金额", attrName = "totalAmount", align = ExcelField.Align.CENTER, sort = 20),
+            @ExcelField(title = "二维码链接", attrName = "cardUrl", align = ExcelField.Align.CENTER, width = 80 * 256, sort = 30),
+    }, dataType = 1)
+    public void exportQrCode1() {
+    }
+
+    @ExcelFields(value = {
+            @ExcelField(title = "卡号", attrName = "cardNo", align = ExcelField.Align.CENTER, sort = 10),
+            @ExcelField(title = "密码", attrName = "cardPass", align = ExcelField.Align.CENTER, sort = 20),
+            @ExcelField(title = "卡面金额", attrName = "totalAmount", align = ExcelField.Align.CENTER, sort = 25),
+            @ExcelField(title = "二维码链接", attrName = "cardUrl", align = ExcelField.Align.CENTER, width = 80 * 256, sort = 30),
+    }, dataType = 2)
+    public void exportQrCode2() {
+    }
 
 }

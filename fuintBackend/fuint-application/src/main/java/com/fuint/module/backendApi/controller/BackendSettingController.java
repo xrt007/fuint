@@ -23,10 +23,10 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.annotation.Resource;
-import javax.annotation.security.PermitAll;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.annotation.Resource;
+import jakarta.annotation.security.PermitAll;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -51,14 +51,14 @@ public class BackendSettingController {
 //    @PreAuthorize("@ss.hasPermission('mt:setting:create')")
     public CommonResult<Integer> createSetting(@Valid @RequestBody MtSettingSaveReqVO createReqVO) {
         Integer id = createReqVO.getId();
-        if (null == createReqVO.getStoreId()) {
+        if (null == createReqVO.getStoreId() || createReqVO.getStoreId() == 0) {
             createReqVO.setStoreId(0);
             if (null == createReqVO.getMerchantId()) {
                 createReqVO.setMerchantId(0);
             }
         } else {
             Integer merchantIdByStoreId = mtStoreMapper.getMerchantIdByStoreId(createReqVO.getStoreId());
-            createReqVO.setMerchantId(merchantIdByStoreId);
+            createReqVO.setMerchantId(merchantIdByStoreId == null ? 0 : merchantIdByStoreId);
         }
         String name = createReqVO.getName();
         if (StrUtil.isBlank(name)) {
@@ -77,14 +77,14 @@ public class BackendSettingController {
 //    @PreAuthorize("@ss.hasPermission('mt:setting:update')")
     public CommonResult<Boolean> updateSetting(@Valid @RequestBody MtSettingSaveReqVO updateReqVO) {
         Integer id = updateReqVO.getId();
-        if (null == updateReqVO.getStoreId()) {
+        if (null == updateReqVO.getStoreId() || updateReqVO.getStoreId() == 0) {
             updateReqVO.setStoreId(0);
             if (null == updateReqVO.getMerchantId()) {
                 updateReqVO.setMerchantId(0);
             }
         } else {
             Integer merchantIdByStoreId = mtStoreMapper.getMerchantIdByStoreId(updateReqVO.getStoreId());
-            updateReqVO.setMerchantId(merchantIdByStoreId);
+            updateReqVO.setMerchantId(merchantIdByStoreId == null ? 0 : merchantIdByStoreId);
         }
         String name = updateReqVO.getName();
         if (StrUtil.isBlank(name)) {

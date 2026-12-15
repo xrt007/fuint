@@ -3,7 +3,7 @@ package com.fuint.module.mt.controller.admin.setting.vo;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 
 @Data
 public class MtSettingSaveReqVO {

@@ -45,11 +45,11 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.annotation.Resource;
-import javax.annotation.security.PermitAll;
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.annotation.Resource;
+import jakarta.annotation.security.PermitAll;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -184,7 +184,7 @@ public class TzGiftCardController {
             titlePre = "会员卡模板";
         }
         String fileName = titlePre + ".xlsx";
-        try (ExcelExport ee = new ExcelExport(titlePre, TzGiftCardDO.class, ExcelField.Type.IMPORT)) {
+        try (ExcelExport ee = new ExcelExport(titlePre, TzGiftCardRespVO.class, ExcelField.Type.IMPORT)) {
             ee.setDataList(list).write(response, fileName);
         }
     }
@@ -406,9 +406,12 @@ public class TzGiftCardController {
 
     @ApiOperation("礼品卡配置")
     @GetMapping("/settingGiftCard")
-    public ResponseEntity<MtSetting> settingGiftCard(MtSetting setting) {
+    public CommonResult<MtSetting> settingGiftCard(MtSetting setting) {
         MtSetting settingDb = settingService.querySettingByName(1, setting.getType(), setting.getName());
-        return ResponseEntity.ok(settingDb);
+        if (settingDb == null) {
+            settingDb = settingService.querySettingByName(0, setting.getType(), setting.getName());
+        }
+        return CommonResult.success(settingDb);
     }
 
     @ApiOperation("删除礼品卡")

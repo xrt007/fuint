@@ -1,25 +1,25 @@
 package com.fuint.common.config;
 
 import com.fuint.common.web.AdminUserInterceptor;
-import com.fuint.common.web.CommandInterceptor;
 import com.fuint.common.web.ClientUserInterceptor;
+import com.fuint.common.web.CommandInterceptor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.CacheControl;
 import org.springframework.web.filter.CharacterEncodingFilter;
-import org.springframework.web.servlet.config.annotation.*;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.resource.CssLinkResourceTransformer;
 import org.springframework.web.servlet.resource.VersionResourceResolver;
+
 import java.util.concurrent.TimeUnit;
 
 /**
- * web配置
- *
- * Created by FSQ
- * CopyRight https://www.fuint.cn
+ * Web MVC 配置（实现 WebMvcConfigurer 保留 Spring Boot 3 + SpringDoc OpenAPI 自动装配）
  */
 @Configuration
-public class WebConfig extends WebMvcConfigurationSupport {
+public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
@@ -30,14 +30,6 @@ public class WebConfig extends WebMvcConfigurationSupport {
                 .addResolver(new VersionResourceResolver().addContentVersionStrategy("/**"))
                 .addTransformer(new CssLinkResourceTransformer());
         registry.addResourceHandler("/static/**").addResourceLocations("classpath:/static/");
-
-        registry.addResourceHandler("/**").addResourceLocations(
-                "classpath:/static/");
-        registry.addResourceHandler("swagger-ui.html").addResourceLocations(
-                "classpath:/META-INF/resources/");
-        registry.addResourceHandler("/webjars/**").addResourceLocations(
-                "classpath:/META-INF/resources/webjars/");
-        super.addResourceHandlers(registry);
     }
 
     @Bean
@@ -57,7 +49,6 @@ public class WebConfig extends WebMvcConfigurationSupport {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        // Command
         registry.addInterceptor(commandInterceptor())
                 .addPathPatterns("/cmd/**");
 
@@ -70,11 +61,16 @@ public class WebConfig extends WebMvcConfigurationSupport {
                 .excludePathPatterns("/backendApi/order/export")
                 .excludePathPatterns("/backendApi/login/**");
 
-        // 客户端拦截
+        // 客户端拦截（放行公开皮肤与 DIY 页面渲染）
         registry.addInterceptor(portalUserInterceptor())
                 .addPathPatterns("/clientApi/**")
                 .excludePathPatterns("/clientApi/sign/**")
                 .excludePathPatterns("/clientApi/page/home")
+                .excludePathPatterns("/clientApi/skin/active")
+                .excludePathPatterns("/clientApi/skin/available")
+                .excludePathPatterns("/clientApi/diy/page/render")
+                .excludePathPatterns("/clientApi/diy/page/preview")
+                .excludePathPatterns("/clientApi/diy/block/hydrate")
                 .excludePathPatterns("/clientApi/captcha/**")
                 .excludePathPatterns("/clientApi/goodsApi/**")
                 .excludePathPatterns("/clientApi/coupon/list")

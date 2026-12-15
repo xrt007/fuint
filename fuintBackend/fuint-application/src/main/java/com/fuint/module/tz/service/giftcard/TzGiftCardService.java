@@ -14,7 +14,7 @@ import com.fuint.repository.tz.model.giftcard.TzGiftCardDO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;

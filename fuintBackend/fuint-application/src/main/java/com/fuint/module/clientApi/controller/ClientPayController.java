@@ -21,8 +21,8 @@ import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.math.BigDecimal;
@@ -224,7 +224,7 @@ public class ClientPayController extends BaseController {
     @RequestMapping(value = "/weixinRefundNotify", method = {RequestMethod.POST, RequestMethod.GET})
     @ResponseBody
     public String weixinRefundNotify(HttpServletRequest request) {
-        String xmlMsg = HttpKit.readData(request);
+        String xmlMsg = cn.hutool.extra.servlet.JakartaServletUtil.getBody(request);
         logger.info("退款通知 = " + xmlMsg);
         Map<String, String> params = WxPayKit.xmlToMap(xmlMsg);
         String returnCode = params.get("return_code");
@@ -250,7 +250,7 @@ public class ClientPayController extends BaseController {
     public String aliPayCallback(HttpServletRequest request) throws Exception {
         try {
             // 获取支付宝POST过来反馈信息
-            Map<String, String> params = AliPayApi.toMap(request);
+            Map<String, String> params = cn.hutool.extra.servlet.JakartaServletUtil.getParamMap(request);
             for (Map.Entry<String, String> entry : params.entrySet()) {
                 logger.info("{} = {}", entry.getKey(), entry.getValue());
             }

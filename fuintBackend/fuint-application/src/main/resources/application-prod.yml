@@ -21,9 +21,7 @@ server:
       max: 1000
 spring:
     cache:
-        ehcache:
-            config: classpath:ehcache.xml
-        type: ehcache
+        type: redis
     datasource:
         driverClassName: com.mysql.cj.jdbc.Driver
         type: com.zaxxer.hikari.HikariDataSource
@@ -36,15 +34,12 @@ spring:
         multipart:
             max-file-size: 10MB
             max-request-size: 10MB
-    redis:
-        database: 1
-        host: 127.0.0.1
-        password: ${REDIS_PASSWORD:YOUR_PROD_REDIS_PASSWORD}
-        port: 6379
-    session:
+    data:
         redis:
-            namespace: fuint-xingchuang
-        store-type: redis
+            database: 1
+            host: 127.0.0.1
+            password: ${REDIS_PASSWORD:YOUR_PROD_REDIS_PASSWORD}
+            port: 6379
 alipay:
     appId: 应用编号
     domain: https://card.nmxcvip.com/clientApi/pay/aliPayCallback

@@ -58,8 +58,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import weixin.popular.util.JsonUtil;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.*;
 import java.math.BigDecimal;
 import java.util.*;
@@ -314,7 +314,7 @@ public class WeixinServiceImpl implements WeixinService {
      */
     public Map<String, String> processResXml(HttpServletRequest request) {
         try {
-            String xmlMsg = HttpKit.readData(request);
+            String xmlMsg = cn.hutool.extra.servlet.JakartaServletUtil.getBody(request);
             Map<String, String> result = WxPayKit.xmlToMap(xmlMsg);
             String returnCode = result.get("return_code");
             String orderSn = result.get("out_trade_no");

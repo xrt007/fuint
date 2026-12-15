@@ -6,16 +6,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.boot.web.servlet.FilterRegistrationBean;
-import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableScheduling;
-import org.tuckey.web.filters.urlrewrite.UrlRewriteFilter;
 
 /**
- * 启动程序
- * <p>
- * Created by FSQ
- * CopyRight https://www.fuint.cn
+ * 启动程序 (JDK 21 + Spring Boot 3.4 现代化演进版)
  */
 @EnableScheduling
 @SpringBootApplication(scanBasePackages = {"com.fuint", "cn.iocoder.yudao", "cn.hutool.extra.spring"})
@@ -23,28 +17,11 @@ import org.tuckey.web.filters.urlrewrite.UrlRewriteFilter;
 @EnableConfigurationProperties({MerchantProperties.class, StoreProperties.class})
 public class fuintApplication {
 
-    public static final String REWRITE_FILTER_NAME = "rewriteFilter";
-    public static final String REWRITE_FILTER_CONF_PATH = "urlRewrite.xml";
-
     public static void main(String[] args) {
         SpringApplication.run(fuintApplication.class, args);
         log.info("==================================================\n" +
-            "恭喜，fuint系统启动成功啦！  \n" +
-            "系统官网：https://www.fuint.cn  \n" +
-            "接口文档：http://localhost:8080/swagger-ui.html \n" +
-            "==================================================\n  \n");
-    }
-
-    @Bean
-    public FilterRegistrationBean rewriteFilterConfig() {
-        FilterRegistrationBean reg = new FilterRegistrationBean();
-        reg.setName(REWRITE_FILTER_NAME);
-        reg.setFilter(new UrlRewriteFilter());
-        reg.addInitParameter("confPath", REWRITE_FILTER_CONF_PATH);
-        reg.addInitParameter("confReloadCheckInterval", "-1");
-        reg.addInitParameter("statusPath", "/redirect");
-        reg.addInitParameter("statusEnabledOnHosts", "*");
-        reg.addInitParameter("logLevel", "WARN");
-        return reg;
+            "兴创会员与礼品卡系统（Spring Boot 3.4 + JDK 21）启动成功！\n" +
+            "OpenAPI 3 文档：http://localhost:18800/swagger-ui/index.html\n" +
+            "==================================================");
     }
 }

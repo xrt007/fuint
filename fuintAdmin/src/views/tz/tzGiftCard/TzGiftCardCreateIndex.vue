@@ -398,6 +398,96 @@
       @change="giftCardUserInfoSetFlagChange"
     />
 
+    <!-- 申请制卡弹窗 -->
+    <el-dialog
+      title="申请制卡"
+      width="560px"
+      :close-on-click-modal="false"
+      :visible.sync="createSupplyForm.visible"
+    >
+      <el-form
+        ref="createSupplyFormRef"
+        :model="createSupplyForm.model"
+        :rules="createSupplyForm.rules"
+        label-width="110px"
+      >
+        <el-form-item label="所属商户" prop="merchantId">
+          <el-select
+            v-model="createSupplyForm.model.merchantId"
+            filterable
+            clearable
+            placeholder="请选择所属商户"
+            style="width: 100%"
+          >
+            <el-option
+              v-for="item in createSupplyForm.options"
+              :key="item.id"
+              :label="(item.no ? item.no + ' - ' : '') + item.name"
+              :value="item.id"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="卡起始编号" prop="startNo">
+          <el-input
+            v-model.number="createSupplyForm.model.startNo"
+            type="number"
+            placeholder="请输入数字起始编号，例如 100001"
+          />
+        </el-form-item>
+        <el-form-item label="卡面金额" prop="totalAmount">
+          <el-select
+            v-model="createSupplyForm.model.totalAmount"
+            filterable
+            allow-create
+            default-first-option
+            placeholder="请选择或输入卡面金额"
+            style="width: 100%"
+          >
+            <el-option
+              v-for="amt in [100, 200, 500, 1000, 5000, 10000]"
+              :key="amt"
+              :label="amt + ' 元'"
+              :value="amt"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="制卡数量" prop="num">
+          <el-input-number
+            v-model="createSupplyForm.model.num"
+            :min="1"
+            :max="50000"
+            controls-position="right"
+            style="width: 100%"
+          />
+        </el-form-item>
+        <el-form-item label="有效年数" prop="validYear">
+          <el-input-number
+            v-model="createSupplyForm.model.validYear"
+            :min="1"
+            :max="50"
+            controls-position="right"
+            style="width: 100%"
+          />
+        </el-form-item>
+        <el-form-item label="备注信息" prop="remarks">
+          <el-input
+            v-model="createSupplyForm.model.remarks"
+            type="textarea"
+            :rows="3"
+            placeholder="选填，制卡申请备注"
+          />
+        </el-form-item>
+      </el-form>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="createSupplyForm.visible = false">取消</el-button>
+        <el-button
+          type="primary"
+          :loading="createSupplyForm.submitting"
+          @click="onCreateSupplySubmit"
+        >提交申请</el-button>
+      </span>
+    </el-dialog>
+
     <!-- 入库弹窗-->
     <el-dialog
       title="入库"
@@ -416,7 +506,7 @@
           <el-col :md="24" :xs="24">
             <t-account-search
               v-model="toStoreForm.storeManagerId"
-              :condition="{ roleTypeId: 6, accountStatus: 1, isActive: 1 }"
+              :condition="{ accountStatus: 1 }"
             />
           </el-col>
         </el-form-item>
@@ -433,6 +523,7 @@ import { tableOption } from '@/crud/tz/tzGiftCardCreateIndex'
 import api, {
   bindUserGiftCard,
   deleteBatchGiftCard,
+  doSetStoreManagerGiftCard,
   enableBatchGiftCard,
   enableGiftCard,
   exportDataGiftCard,
@@ -440,6 +531,7 @@ import api, {
   settingGiftCard,
   staticDataGiftCard
 } from '@/api/tz/tzGiftCard'
+import { addGiftCardCreateSupply } from '@/api/tz/tzGiftCardCreateSupply'
 import { checkPermission } from '@/utils/permission'
 import avueMixins from '@/mixins/avue'
 import MtStoreSearch from '@/components/mt-store-search'
@@ -462,6 +554,9 @@ export default {
     MtMerchantSearch
   },
   mixins: [avueMixins],
+  inject: {
+    switchGiftCardTab: { default: null }
+  },
   model: {
     prop: 'modelValue',
     event: 'update:modelValue'
@@ -489,7 +584,7 @@ export default {
         },
         title: '礼品卡',
         importDataForm: {
-          url: process.env.VUE_APP_SERVER_URL + api.url.importDataUrl
+          url: process.env.VUE_APP_BASE_API + api.url.importDataUrl
         },
         apiMethod: api,
         query: {
@@ -543,8 +638,21 @@ export default {
       },
       createSupplyForm: {
         visible: false,
+        submitting: false,
         model: {
-          mechantId: null
+          merchantId: null,
+          startNo: null,
+          totalAmount: 100,
+          num: 10,
+          validYear: 3,
+          remarks: ''
+        },
+        rules: {
+          merchantId: [{ required: true, message: '请选择所属商户', trigger: 'change' }],
+          startNo: [{ required: true, message: '请输入卡起始编号', trigger: 'blur' }],
+          totalAmount: [{ required: true, message: '请选择或输入卡面金额', trigger: 'change' }],
+          num: [{ required: true, message: '请输入制卡数量', trigger: 'blur' }],
+          validYear: [{ required: true, message: '请输入有效年数', trigger: 'blur' }]
         },
         userLoading: false,
         fileList: [],
@@ -574,15 +682,7 @@ export default {
     },
     crudTableOption: {
       get() {
-        // console.log('giftCard.vue tableOption', this.$store.state.dict.dictMap)
         var res = applyDict(tableOption(this), this.$store.state.dict.dictMap)
-        res.column.forEach((item) => {
-          if (item.prop == 'putonStatus') {
-            item.dicData = item.dicData
-              .filter((it) => it.value != -1 && it.value != 0 && it.value != 6 && it.value != 9)
-              .concat()
-          }
-        })
         return res
       }
     }
@@ -724,6 +824,10 @@ export default {
 
     // 跳转到详情
     toGiftCardDetail(row) {
+      if (this.switchGiftCardTab) {
+        this.switchGiftCardTab('useRecord', { refresh: true })
+        return
+      }
       this.$router.replace({
         path: '/tz/tzGiftCardUseRecord/index',
         params: { giftCardId: row.giftCardId }
@@ -828,38 +932,76 @@ export default {
         })
         return
       }
-      this.$http({
-        url: this.$http.adornUrl('/platform/giftCard/doSetStoreManager'),
-        method: 'post',
-        data: {
-          params: this.toStoreForm.params,
-          storeManagerId: this.toStoreForm.storeManagerId
-        }
-      }).then(({ data }) => {
+      doSetStoreManagerGiftCard({
+        params: this.toStoreForm.params,
+        storeManagerId: this.toStoreForm.storeManagerId
+      }).then(() => {
         this.$message({
           message: '操作成功',
           type: 'success',
           duration: 1500,
           onClose: () => {
             this.toStoreForm.visible = false
-            this.onRefreshChange()
+            this.onCrudInit()
           }
         })
       })
     },
-    onImportShow(params) {
+    onImportShow() {
       this.createSupplyForm.visible = true
-      this.createSupplyForm.model = {}
+      this.createSupplyForm.submitting = false
+      this.createSupplyForm.model = {
+        merchantId: null,
+        startNo: null,
+        totalAmount: 100,
+        num: 10,
+        validYear: 3,
+        remarks: ''
+      }
       this.createSupplyForm.fileList = []
       this.createSupplyForm.info = ''
       let self = this
       listMerchant().then((res) => {
-        self.createSupplyForm.options = res.data.data
+        const list = Array.isArray(res && res.data)
+          ? res.data
+          : res && res.data && Array.isArray(res.data.data)
+          ? res.data.data
+          : []
+        self.createSupplyForm.options = list
+        if (list.length === 1 && !self.createSupplyForm.model.merchantId) {
+          self.createSupplyForm.model.merchantId = list[0].id
+        }
+      })
+    },
+    onCreateSupplySubmit() {
+      this.$refs.createSupplyFormRef.validate((valid) => {
+        if (!valid) return
+        this.createSupplyForm.submitting = true
+        const payload = {
+          merchantId: Number(this.createSupplyForm.model.merchantId),
+          startNo: Number(this.createSupplyForm.model.startNo),
+          totalAmount: Number(this.createSupplyForm.model.totalAmount),
+          num: Number(this.createSupplyForm.model.num),
+          validYear: Number(this.createSupplyForm.model.validYear),
+          remarks: this.createSupplyForm.model.remarks || ''
+        }
+        addGiftCardCreateSupply(payload)
+          .then(() => {
+            this.createSupplyForm.submitting = false
+            this.$message.success('制卡申请已提交，请前往【制卡申请】审核生成礼品卡')
+            this.onImportHide()
+          })
+          .catch(() => {
+            this.createSupplyForm.submitting = false
+          })
       })
     },
     onImportHide() {
       this.createSupplyForm.visible = false
-      // this.onRefreshChange();
+      if (this.switchGiftCardTab) {
+        this.switchGiftCardTab('supply', { refresh: true })
+        return
+      }
       this.$router.push({
         path: '/tz/tzGiftCardCreateSupply/index',
         params: { refresh: true }

@@ -2,6 +2,7 @@
 import { onLaunch, onShow } from '@dcloudio/uni-app'
 import { useAuthStore } from '@/stores/auth'
 import { useStoreStore } from '@/stores/store'
+import { useThemeStore } from '@/stores/theme'
 
 onLaunch((options) => {
   const query = (options?.query || {}) as Record<string, string>
@@ -17,6 +18,9 @@ onLaunch((options) => {
 
   const storeStore = useStoreStore()
   storeStore.initStoreContext()
+
+  const themeStore = useThemeStore()
+  themeStore.syncActiveSkin(storeStore.storeId || undefined)
 
   // #ifdef MP-WEIXIN
   const updateManager = uni.getUpdateManager()

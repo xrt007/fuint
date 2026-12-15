@@ -19,14 +19,15 @@ textarea {
 
 .page-container {
   min-height: 100vh;
-  background-color: #f5f7fa;
+  background-color: var(--bg-page, #f5f7fa);
+  color: var(--text-primary, #0f172a);
   padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
 }
 
 .card {
-  background: #ffffff;
-  border-radius: 24rpx;
-  box-shadow: 0 6rpx 24rpx rgba(15, 23, 42, 0.04);
+  background: var(--bg-card, #ffffff);
+  border-radius: var(--radius-md, 24rpx);
+  box-shadow: var(--shadow-card, 0 6rpx 24rpx rgba(15, 23, 42, 0.04));
 }
 
 .price-text {
@@ -85,8 +86,8 @@ textarea {
 }
 
 .btn-primary-gradient {
-  background: linear-gradient(135deg, #00acac 0%, #008b8b 100%);
-  color: #ffffff;
+  background: var(--brand-gradient, linear-gradient(135deg, #00acac 0%, #008b8b 100%));
+  color: var(--text-inverse, #ffffff);
   border-radius: 999rpx;
   font-weight: 600;
   border: none;

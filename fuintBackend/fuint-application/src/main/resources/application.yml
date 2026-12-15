@@ -1,6 +1,15 @@
 spring:
     profiles:
         active: @profileActive@
+    threads:
+        virtual:
+            enabled: true
+    flyway:
+        enabled: true
+        baseline-on-migrate: true
+        baseline-version: "20261213.03"
+        locations: classpath:db/migration
+        validate-on-migrate: false
 
 
 gift-card:
@@ -14,8 +23,27 @@ platform:
       - /doc.html #
       - /swagger-resources #
       - /v2/api-docs #
+      - /v3/api-docs #
+      - /swagger-ui #
       - /clientApi/sign/mpWxLogin
+      - /clientApi/skin/active
+      - /clientApi/skin/available
+      - /clientApi/diy/page/render
+      - /clientApi/diy/page/preview
+      - /clientApi/diy/block/hydrate
     ignore-tables:
+      - flyway_schema_history
+      - sys_skin_theme
+      - sys_skin_binding_rule
+      - sys_user_skin_pref
+      - tz_card_coupon_exchange_rule
+      - tz_card_coupon_exchange_order
+      - tz_card_coupon_exchange_item
+      - tz_card_coupon_exchange_audit
+      - diy_page_template
+      - diy_page_version
+      - diy_page_binding
+      - diy_component_meta
       - mt_merchant
       - mt_coupon_goods
       - mt_freight_region
@@ -49,8 +77,27 @@ platform:
       - /doc.html #
       - /swagger-resources #
       - /v2/api-docs #
+      - /v3/api-docs #
+      - /swagger-ui #
       - /clientApi/sign/mpWxLogin
+      - /clientApi/skin/active
+      - /clientApi/skin/available
+      - /clientApi/diy/page/render
+      - /clientApi/diy/page/preview
+      - /clientApi/diy/block/hydrate
     ignore-tables:
+      - flyway_schema_history
+      - sys_skin_theme
+      - sys_skin_binding_rule
+      - sys_user_skin_pref
+      - tz_card_coupon_exchange_rule
+      - tz_card_coupon_exchange_order
+      - tz_card_coupon_exchange_item
+      - tz_card_coupon_exchange_audit
+      - diy_page_template
+      - diy_page_version
+      - diy_page_binding
+      - diy_component_meta
       - mt_merchant
       - mt_store
       - mt_banner

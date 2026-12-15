@@ -105,7 +105,14 @@
         { "path": "recharge", "style": { "navigationBarTitleText": "储值充值" } },
         { "path": "points", "style": { "navigationBarTitleText": "我的积分" } },
         { "path": "member-code", "style": { "navigationBarTitleText": "我的会员码" } },
-        { "path": "profile", "style": { "navigationBarTitleText": "个人信息" } }
+        { "path": "profile", "style": { "navigationBarTitleText": "个人信息" } },
+        { "path": "skin-center", "style": { "navigationBarTitleText": "主题皮肤中心" } }
+      ]
+    },
+    {
+      "root": "subPackages/diy",
+      "pages": [
+        { "path": "page", "style": { "navigationBarTitleText": "兴创专题页" } }
       ]
     },
     {

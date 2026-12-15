@@ -36,7 +36,7 @@ function goSwitchStore() {
   align-items: center;
   justify-content: space-between;
   padding: 16rpx 28rpx 20rpx;
-  background: linear-gradient(180deg, #00acac 0%, #009c9c 100%);
+  background: var(--brand-gradient, linear-gradient(180deg, #00acac 0%, #009c9c 100%));
   color: #ffffff;
 }
 

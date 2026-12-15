@@ -15,9 +15,7 @@ server:
     port: 18800
 spring:
     cache:
-        ehcache:
-            config: classpath:ehcache.xml
-        type: ehcache
+        type: redis
     datasource:
         driverClassName: com.mysql.cj.jdbc.Driver
         type: com.zaxxer.hikari.HikariDataSource
@@ -30,15 +28,11 @@ spring:
         multipart:
             max-file-size: 10MB
             max-request-size: 10MB
-    redis:
-        database: 0
-        host: 127.0.0.1
-#        password: ''
-        port: 6379
-    session:
+    data:
         redis:
-            namespace: fuint
-        store-type: redis
+            database: 0
+            host: 127.0.0.1
+            port: 6379
 alipay:
     appId: 应用编号
     domain: http://localhost:18800/clientApi/pay/aliPayCallback

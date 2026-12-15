@@ -4,7 +4,7 @@ import com.fuint.common.service.AccountService;
 import com.fuint.module.tz.controller.admin.giftcard.vo.TzGiftCardPageReqVO;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 @Service
 public class GiftCardApiImpl implements GiftCardApi {

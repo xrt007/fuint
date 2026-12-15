@@ -443,6 +443,9 @@ export default {
     MtMerchantSearch
   },
   mixins: [avueMixins],
+  inject: {
+    switchGiftCardTab: { default: null }
+  },
   model: {
     prop: 'modelValue',
     event: 'update:modelValue'
@@ -470,7 +473,7 @@ export default {
         },
         title: '礼品卡',
         importDataForm: {
-          url: process.env.VUE_APP_SERVER_URL + api.url.importDataUrl
+          url: process.env.VUE_APP_BASE_API + api.url.importDataUrl
         },
         apiMethod: api
         // tableOption: tableOption
@@ -699,6 +702,10 @@ export default {
 
     // 跳转到详情
     toGiftCardDetail(row) {
+      if (this.switchGiftCardTab) {
+        this.switchGiftCardTab('useRecord', { refresh: true })
+        return
+      }
       this.$router.replace({
         path: '/tz/tzGiftCardUseRecord/index',
         params: { giftCardId: row.giftCardId }
